@@ -1,0 +1,91 @@
+{
+  "data": {
+    "gid": "1220859216990541",
+    "name": "JPMC: Enablement of Telemetry and DuckDB | Gem file read fails with KMS AccessDenied (kms:Decrypt) on S3 parquet source.",
+    "notes": "What was the issue?\nWith `s3_connector.use_role` on (#2908), the orchestrator self-assumes its role with a session policy scoped to the connection's bucket. That policy granted only S3 actions. On a bucket encrypted with a customer-managed KMS key, S3 calls `kms:Decrypt` (GET) and `kms:GenerateDataKey` (PUT, multipart) **as the caller**, so the S3 Source gem failed with:\n\n```\nnot authorized to perform: kms:Decrypt on resource: arn:aws:kms:...:key/... because no session policy allows the kms:Decrypt action\n```\n\nA session policy caps the session's permissions, so no change to the role or key policy can fix this.\n\nWhat is the fix made?\n`SessionPolicyFor(region, bucket)` adds a third statement:\n\n```json\n{ \"Effect\": \"Allow\", \"Action\": [\"kms:Decrypt\", \"kms:GenerateDataKey\"], \"Resource\": [\"*\"],\n  \"Condition\": { \"StringEquals\": { \"kms:ViaService\": \"s3.<region>.amazonaws.com\" } } }\n```\n\n- It allows any key, because a bucket's objects may use more than one. But it only works through S3 in the connection's region, so the session can't call KMS directly.\n- Which keys the session can actually use is still decided by the role's identity policy and each key's own policy.\n- The region is now validated (`^[a-z]{2}(-[a-z]+)+-[0-9]$`) before it goes into the policy, as the bucket name already was.\n- `Enabled`, `Provider` and `Vend` are unchanged.\n- Only the orchestrator needs rebuilding: the session is created only in orchestrator mode, and the sandbox uses the credentials it is given.\n\nTest plan\n (MANDATORY if asana has tag feature/hotfix/qa)\n\nA) Please describe the dev tests that you ran to verify your changes (or the doc link)\n- `go test ./pkg/orchestrator/s3role/` passes.\n- `pkg/orchestrator/connector/file` and `pkg/orchestrator/executor/enrich` build.\n\nB) Please describe the tests that you expect the QA team to run to verify your changes (or the doc link)\n- With `S3_CONNECTOR_USE_ROLE=true`, read Parquet from an SSE-KMS (customer-managed key) bucket with the S3 Source gem. The orchestrator role and the key policy must grant `kms:Decrypt`. Verify the preview loads with no `kms:Decrypt` AccessDenied error.\n- Write to the same bucket with the S3 Target gem, including a large file (multipart). Verify it succeeds.\n- Regression: read from and write to an SSE-S3 bucket with `use_role` on and off. Verify both still work.\n\nTest Case Examples:\n- See above.\n\n\n\nUnit Tests (if any)\n\n\nA) Tests (or the doc link)\n- `TestVend_SelfAssumesOwnRoleScopedToBucket` now checks the KMS statement and its `kms:ViaService` condition.\n- `TestVend_RejectsRegionThatWouldWidenPolicy`: regions such as `*`, `us-east-1*` and uppercase are rejected.\n- `TestSessionPolicyFor_UsesConnectionRegionForKMS`: a GovCloud region ends up in `kms:ViaService`.\n\nB) Percentage Code Coverage: n/a (new statement and validation covered by the tests above)\n\n\n\nDocumentation Links\nCustomers on SSE-KMS buckets also need to grant the orchestrator role `kms:Decrypt` and `kms:GenerateDataKey` on their key, in both the role's identity policy and the key's policy.\n\nNot covered:\n- China partition: the condition uses `amazonaws.com`.\n- Bucket policies that require a specific `x-amz-server-side-encryption-aws-kms-key-id` header on PUT. The connector doesn't send it.\n\nImage Links\n",
+    "custom_fields": [
+      {
+        "gid": "1202537489467571",
+        "name": "Priority*",
+        "type": "enum",
+        "display_value": "P1"
+      },
+      {
+        "gid": "1205056162531651",
+        "name": "Engr Status",
+        "type": "enum",
+        "display_value": "In Verification"
+      },
+      {
+        "gid": "1205754622194456",
+        "name": "QA Needed?",
+        "type": "enum",
+        "display_value": "Yes"
+      },
+      {
+        "gid": "1201261008982076",
+        "name": "Type*",
+        "type": "enum",
+        "display_value": "Task"
+      },
+      {
+        "gid": "1208410010264948",
+        "name": "Prophecy Version ",
+        "type": "text",
+        "display_value": "4.2.13.6"
+      }
+    ],
+    "projects": [
+      {
+        "gid": "1218138297369697",
+        "name": "Sprint 109 (Nov 2, 2026 - Nov 27, 2026)"
+      }
+    ],
+    "memberships": [
+      {
+        "project": {
+          "gid": "1218138297369697"
+        }
+      }
+    ],
+    "tags": [
+      {
+        "name": "blocker_4.2.14.0 (Nov 27)"
+      },
+      {
+        "name": "4.2.14.0"
+      },
+      {
+        "name": "4.2.15.0"
+      }
+    ],
+    "subtasks": [],
+    "comments": [
+      {
+        "created_at": "2026-11-24T13:57:26.877Z",
+        "resource_subtype": "comment_added",
+        "text": "PR edited by dev-user (Dev User) against branch main: https://github.com/SimpleDataLabsInc/prophecy-orchestrate/pull/2989 | PR is ready for review."
+      },
+      {
+        "created_at": "2026-11-24T15:15:38.746Z",
+        "resource_subtype": "comment_added",
+        "text": "PR by dev-user (Dev User) against branch main: https://github.com/SimpleDataLabsInc/prophecy-orchestrate/pull/2989 | PR is approved by reviewer-user (Reviewer)."
+      },
+      {
+        "created_at": "2026-11-24T17:10:13.773Z",
+        "resource_subtype": "comment_added",
+        "text": "PR merged by dev-user (Dev User) against branch main: https://github.com/SimpleDataLabsInc/prophecy-orchestrate/pull/2989 | Tag: 4.2.15.0"
+      },
+      {
+        "created_at": "2026-11-25T04:46:03.241Z",
+        "resource_subtype": "comment_added",
+        "text": "Very minimal just a basic s3 connector test, as its already tested in JPMC , <profile link>"
+      },
+      {
+        "created_at": "2026-11-25T04:47:48.606Z",
+        "resource_subtype": "comment_added",
+        "text": "Changes 88469a03208db804a97590a1f11104e493a33958 by user dev-user cherry-picked to branch releases/v4.2.14 | Tag: 4.2.14.0 | Repo: prophecy-orchestrate | Source: GitHub Actions cherry-pick workflow"
+      }
+    ]
+  }
+}

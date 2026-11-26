@@ -1,0 +1,23 @@
+{
+  "name": "11-dry-run-null-defaults-unchecked",
+  "why": "Dry run: every key unchecked; fabric/project/pipeline have no value. Each one is a gate reason (M7), not silently dropped.",
+  "input": {
+    "user": { "env": "https://staging.example.test", "login": "+test", "browser": "chrome" },
+    "ticket": { "provider": "prophecy_in_memory", "version": "4.2.14.0" },
+    "existence": {
+      "env": "unchecked", "login": "unchecked", "team": "unchecked", "provider": "unchecked",
+      "fabric": "unchecked", "project": "unchecked", "pipeline": "unchecked", "version": "unchecked", "browser": "unchecked"
+    },
+    "host": "local"
+  },
+  "expected": {
+    "provider": "prophecy_in_memory",
+    "decision": "ask",
+    "reasons_must_include": [
+      "fabric not set and unchecked",
+      "project not set and unchecked",
+      "pipeline not set and unchecked",
+      "env https://staging.example.test is unchecked"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "data": {
+    "gid": "1000000000000001",
+    "name": "Pipeline parameters: support default values per fabric",
+    "notes": "Feature: let users set a default value for a pipeline parameter per fabric.\n\nTest plan\n (MANDATORY if asana has tag feature/hotfix/qa)\n\nA) Please describe the dev tests that you ran to verify your changes (or the doc link)\n- unit tests\n\nB) Please describe the tests that you expect the QA team to run to verify your changes (or the doc link)\n- set a default per fabric and run the pipeline\n",
+    "custom_fields": [
+      { "gid": "1202537489467571", "name": "Priority*", "type": "enum", "display_value": "P2" },
+      { "gid": "1201261008982076", "name": "Type*", "type": "enum", "display_value": "Feature" },
+      { "gid": "1205015191658621", "name": "QA Release Tag", "type": "multi_enum", "display_value": "4.2.15.0" }
+    ],
+    "projects": [{ "gid": "1000000000000100", "name": "Sprint N" }],
+    "memberships": [{ "project": { "gid": "1000000000000100" } }],
+    "subtasks": [
+      { "gid": "1000000000000002", "name": "FE: default value field", "notes": "https://github.com/SimpleDataLabsInc/prophecy-frontend/pull/101" },
+      { "gid": "1000000000000003", "name": "BE: store defaults", "notes": "", "comments": [{ "text": "PR merged by dev-user (Dev User) against branch main: https://github.com/SimpleDataLabsInc/prophecy/pull/202 | Tag: 4.2.15.0" }] },
+      { "gid": "1000000000000004", "name": "Docs", "notes": "no PR yet" }
+    ],
+    "comments": []
+  }
+}

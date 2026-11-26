@@ -1,0 +1,16 @@
+{
+  "name": "verify-fix",
+  "owner": {
+    "name": "P7Martand"
+  },
+  "plugins": [
+    {
+      "name": "verify-fix",
+      "source": "./plugins/verify-fix",
+      "description": "Validate Asana tickets on the Prophecy web app: preflight gate, exact repro + full QA plan, evidence-backed verdicts."
+    }
+  ],
+  "metadata": {
+    "description": "verify-fix: one-shot Asana ticket validation for the Prophecy web app."
+  }
+}

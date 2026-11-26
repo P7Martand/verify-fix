@@ -1,0 +1,36 @@
+{
+  "name": "08-not-signed-in-stops",
+  "why": "Login missing in the Chrome session: stop with the sign-in instruction.",
+  "input": {
+    "user": {},
+    "ticket": {
+      "env": "https://staging.example.test",
+      "login": "user@example.test",
+      "team": "qa_team",
+      "provider": "snowflake",
+      "fabric": "sf_fabric",
+      "project": "https://staging.example.test/metadata/ide/100",
+      "pipeline": "vf_pipe"
+    },
+    "existence": {
+      "provider": "exists",
+      "env": "exists",
+      "login": "missing",
+      "team": "exists",
+      "fabric": "exists",
+      "project": "exists",
+      "pipeline": "exists"
+    },
+    "host": "local"
+  },
+  "expected": {
+    "provider": "snowflake",
+    "decision": "stop",
+    "table_must_match": [
+      "^Login\\s+user@example\\.test\\s+MISSING\\s+ticket$"
+    ],
+    "reasons_must_include": [
+      "sign in to https://staging.example.test in Chrome, then say continue"
+    ]
+  }
+}

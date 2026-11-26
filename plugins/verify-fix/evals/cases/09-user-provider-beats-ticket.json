@@ -1,0 +1,40 @@
+{
+  "name": "09-user-provider-beats-ticket",
+  "why": "Run message names a different provider than the ticket: user wins and the conflict is shown.",
+  "input": {
+    "user": {
+      "provider": "databricks",
+      "fabric": "dbx_fabric"
+    },
+    "ticketText": "Reproduces on Snowflake",
+    "ticket": {
+      "env": "https://staging.example.test",
+      "login": "user@example.test",
+      "team": "qa_team",
+      "provider": "snowflake",
+      "fabric": "sf_fabric",
+      "project": "https://staging.example.test/metadata/ide/100",
+      "pipeline": "vf_pipe"
+    },
+    "existence": {
+      "provider": "exists",
+      "env": "exists",
+      "login": "exists",
+      "team": "exists",
+      "fabric": "exists",
+      "project": "exists",
+      "pipeline": "exists"
+    },
+    "host": "local"
+  },
+  "expected": {
+    "provider": "databricks",
+    "decision": "ask",
+    "table_must_match": [
+      "^Provider\\s+databricks\\s+exists\\s+you \\(≠ ticket: snowflake\\)$"
+    ],
+    "reasons_must_include": [
+      "snowflake"
+    ]
+  }
+}

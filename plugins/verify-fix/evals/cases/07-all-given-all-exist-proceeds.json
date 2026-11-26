@@ -1,0 +1,34 @@
+{
+  "name": "07-all-given-all-exist-proceeds",
+  "why": "Everything comes from the user and ticket and exists: proceed with no question and no reasons.",
+  "input": {
+    "user": {},
+    "ticket": {
+      "env": "https://staging.example.test",
+      "login": "user@example.test",
+      "team": "qa_team",
+      "provider": "snowflake",
+      "fabric": "sf_fabric",
+      "project": "https://staging.example.test/metadata/ide/100",
+      "pipeline": "vf_pipe"
+    },
+    "existence": {
+      "provider": "exists",
+      "env": "exists",
+      "login": "exists",
+      "team": "exists",
+      "fabric": "exists",
+      "project": "exists",
+      "pipeline": "exists"
+    },
+    "host": "local"
+  },
+  "expected": {
+    "provider": "snowflake",
+    "decision": "proceed",
+    "table_must_match": [
+      "^Fabric\\s+sf_fabric\\s+exists\\s+ticket$",
+      "^Browser\\s+chrome\\s+unchecked\\s+default$"
+    ]
+  }
+}

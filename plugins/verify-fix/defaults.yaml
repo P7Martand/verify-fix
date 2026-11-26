@@ -1,0 +1,16 @@
+# Only source of run defaults. Precedence: you (run message) > ticket > this file.
+env: https://staging.cloud.prophecy.io
+team: own
+browser:
+  local: chrome
+  jenkins: headless
+# null = pick the user's team default fabric for that provider
+fabric:
+  databricks: null
+  snowflake: null
+  bigquery: null
+  prophecy_in_memory: null
+models:
+  understand: sonnet
+  execute: sonnet
+  report: haiku

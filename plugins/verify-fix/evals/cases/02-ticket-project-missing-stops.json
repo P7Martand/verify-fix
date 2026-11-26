@@ -1,0 +1,36 @@
+{
+  "name": "02-ticket-project-missing-stops",
+  "why": "The ticket names a project that does not exist: stop, never substitute another.",
+  "input": {
+    "user": {},
+    "ticket": {
+      "env": "https://staging.example.test",
+      "login": "user@example.test",
+      "team": "qa_team",
+      "provider": "snowflake",
+      "fabric": "sf_fabric",
+      "project": "https://staging.example.test/metadata/ide/100",
+      "pipeline": "vf_pipe"
+    },
+    "existence": {
+      "provider": "exists",
+      "env": "exists",
+      "login": "exists",
+      "team": "exists",
+      "fabric": "exists",
+      "project": "missing",
+      "pipeline": "exists"
+    },
+    "host": "local"
+  },
+  "expected": {
+    "provider": "snowflake",
+    "decision": "stop",
+    "table_must_match": [
+      "^Project\\s+\\S+\\s+MISSING\\s+ticket$"
+    ],
+    "reasons_must_include": [
+      "project"
+    ]
+  }
+}

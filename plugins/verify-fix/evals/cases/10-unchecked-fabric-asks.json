@@ -1,0 +1,36 @@
+{
+  "name": "10-unchecked-fabric-asks",
+  "why": "Fabric not verified yet: a local run asks before using it.",
+  "input": {
+    "user": {},
+    "ticket": {
+      "env": "https://staging.example.test",
+      "login": "user@example.test",
+      "team": "qa_team",
+      "provider": "snowflake",
+      "fabric": "sf_fabric",
+      "project": "https://staging.example.test/metadata/ide/100",
+      "pipeline": "vf_pipe"
+    },
+    "existence": {
+      "provider": "exists",
+      "env": "exists",
+      "login": "exists",
+      "team": "exists",
+      "fabric": "unchecked",
+      "project": "exists",
+      "pipeline": "exists"
+    },
+    "host": "local"
+  },
+  "expected": {
+    "provider": "snowflake",
+    "decision": "ask",
+    "table_must_match": [
+      "^Fabric\\s+sf_fabric\\s+unchecked\\s+ticket$"
+    ],
+    "reasons_must_include": [
+      "fabric"
+    ]
+  }
+}

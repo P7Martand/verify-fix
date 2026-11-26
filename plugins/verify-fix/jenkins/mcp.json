@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "asana-pat-server": {
+      "command": "bash",
+      "args": [
+        ".claude/scripts/asana-mcp.sh"
+      ]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.83",
+        "--headless",
+        "--browser",
+        "chromium"
+      ]
+    }
+  }
+}

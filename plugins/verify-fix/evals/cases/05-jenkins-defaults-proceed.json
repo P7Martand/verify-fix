@@ -1,0 +1,34 @@
+{
+  "name": "05-jenkins-defaults-proceed",
+  "why": "Headless Jenkins with default-sourced fields proceeds and records reasons; it never asks.",
+  "input": {
+    "user": {},
+    "ticket": {
+      "provider": "databricks",
+      "project": "https://staging.example.test/metadata/ide/100",
+      "login": "user@example.test",
+      "pipeline": "vf_pipe"
+    },
+    "existence": {
+      "provider": "exists",
+      "env": "exists",
+      "login": "exists",
+      "team": "exists",
+      "fabric": "exists",
+      "project": "exists",
+      "pipeline": "exists"
+    },
+    "host": "jenkins"
+  },
+  "expected": {
+    "provider": "databricks",
+    "decision": "proceed",
+    "table_must_match": [
+      "^Browser\\s+headless\\s+unchecked\\s+default$",
+      "^Team\\s+own\\s+exists\\s+default$"
+    ],
+    "reasons_must_include": [
+      "team"
+    ]
+  }
+}

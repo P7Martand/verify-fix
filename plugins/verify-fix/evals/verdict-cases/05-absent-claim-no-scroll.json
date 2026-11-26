@@ -1,0 +1,176 @@
+{
+  "name": "05-absent-claim-no-scroll",
+  "why": "An absent claim without scroll-to-end evidence is refused by element-claim and blocks its case.",
+  "ledger": {
+    "gid": "1",
+    "cases": [
+      {
+        "id": "REPRO",
+        "testplan_rows": [],
+        "kind": "repro",
+        "steps": [
+          "step"
+        ],
+        "claims": [],
+        "evidence": [
+          {
+            "kind": "screenshot",
+            "path": "shot.png"
+          }
+        ],
+        "result": {
+          "outcome": "pass",
+          "expected": "a",
+          "actual": "a"
+        }
+      },
+      {
+        "id": "TP-01",
+        "testplan_rows": [
+          "TP-01"
+        ],
+        "kind": "plan_row",
+        "same_run_as": "REPRO",
+        "steps": [],
+        "claims": [],
+        "evidence": []
+      },
+      {
+        "id": "TP-02",
+        "testplan_rows": [
+          "TP-02"
+        ],
+        "kind": "plan_row",
+        "steps": [
+          "step"
+        ],
+        "claims": [
+          {
+            "claim": "absent",
+            "target": {
+              "testId": "x"
+            },
+            "sourceCite": "prophecy-frontend:a.tsx:1",
+            "probes": [
+              {
+                "query": {
+                  "testId": "x",
+                  "text": null,
+                  "css": null
+                },
+                "found": false,
+                "count": 0,
+                "visible": false,
+                "inViewport": false,
+                "disabled": false,
+                "rect": null,
+                "scrollableAncestors": [
+                  {
+                    "selector": "[data-test-id=\"list\"]",
+                    "axis": "y",
+                    "scrollTop": 0,
+                    "scrollHeight": 1000,
+                    "clientHeight": 200,
+                    "overflowY": "auto"
+                  }
+                ],
+                "virtualized": false,
+                "hiddenBy": [],
+                "pageBusy": false
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "screenshot",
+            "path": "shot.png"
+          }
+        ],
+        "result": {
+          "outcome": "pass",
+          "expected": "a",
+          "actual": "a"
+        }
+      },
+      {
+        "id": "TP-03",
+        "testplan_rows": [
+          "TP-03"
+        ],
+        "kind": "plan_row",
+        "steps": [
+          "step"
+        ],
+        "claims": [],
+        "evidence": [
+          {
+            "kind": "screenshot",
+            "path": "shot.png"
+          }
+        ],
+        "result": {
+          "outcome": "pass",
+          "expected": "a",
+          "actual": "a"
+        }
+      }
+    ]
+  },
+  "wanted_provider": "snowflake",
+  "used_provider": "snowflake",
+  "plan_rows": [
+    "TP-01",
+    "TP-02",
+    "TP-03"
+  ],
+  "element_claims": [
+    {
+      "claim": "absent",
+      "target": {
+        "testId": "x"
+      },
+      "sourceCite": "prophecy-frontend:a.tsx:1",
+      "probes": [
+        {
+          "query": {
+            "testId": "x",
+            "text": null,
+            "css": null
+          },
+          "found": false,
+          "count": 0,
+          "visible": false,
+          "inViewport": false,
+          "disabled": false,
+          "rect": null,
+          "scrollableAncestors": [
+            {
+              "selector": "[data-test-id=\"list\"]",
+              "axis": "y",
+              "scrollTop": 0,
+              "scrollHeight": 1000,
+              "clientHeight": 200,
+              "overflowY": "auto"
+            }
+          ],
+          "virtualized": false,
+          "hiddenBy": [],
+          "pageBusy": false
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "missing": [
+          "scroll:[data-test-id=\"list\"]"
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "rendered": "PASS (partial 2/3)",
+    "case_verdicts": {
+      "TP-02": "blocked"
+    }
+  }
+}

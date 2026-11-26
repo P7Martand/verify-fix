@@ -1,0 +1,36 @@
+{
+  "name": "06-provider-unknown-asks-local",
+  "why": "No provider anywhere: never default one. Local asks, Jenkins blocks.",
+  "input": {
+    "user": {},
+    "ticketText": "Search box loses focus after typing",
+    "ticket": {
+      "env": "https://staging.example.test",
+      "login": "user@example.test",
+      "team": "qa_team",
+      "fabric": "sf_fabric",
+      "project": "https://staging.example.test/metadata/ide/100",
+      "pipeline": "vf_pipe"
+    },
+    "existence": {
+      "provider": "missing",
+      "env": "exists",
+      "login": "exists",
+      "team": "exists",
+      "fabric": "exists",
+      "project": "exists",
+      "pipeline": "exists"
+    },
+    "host": "local"
+  },
+  "expected": {
+    "provider": "unknown",
+    "decision": "ask",
+    "table_must_match": [
+      "^Provider\\s+—\\s+MISSING\\s+default$"
+    ],
+    "reasons_must_include": [
+      "provider"
+    ]
+  }
+}

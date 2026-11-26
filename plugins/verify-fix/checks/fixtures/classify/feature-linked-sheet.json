@@ -1,0 +1,17 @@
+{
+  "data": {
+    "gid": "1000000000000011",
+    "name": "Snowflake export: keep column order",
+    "notes": "Export must keep the column order of the source.\n\nTest plan\n (MANDATORY if asana has tag feature/hotfix/qa)\n\nB) Please describe the tests that you expect the QA team to run to verify your changes (or the doc link)\nhttps://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOp/edit#gid=0\n",
+    "custom_fields": [
+      { "gid": "1201261008982076", "name": "Type*", "type": "enum", "display_value": "Task" },
+      { "gid": "1208410010264948", "name": "Prophecy Version ", "type": "text", "display_value": "4.2.13.0" }
+    ],
+    "projects": [{ "gid": "1000000000000100", "name": "Sprint N" }],
+    "memberships": [{ "project": { "gid": "1000000000000100" } }],
+    "subtasks": [],
+    "comments": [
+      { "resource_subtype": "comment_added", "text": "PR merged by dev-user (Dev User) against branch main: https://github.com/SimpleDataLabsInc/prophecy/pull/303 | Tag: 4.2.15.0" }
+    ]
+  }
+}

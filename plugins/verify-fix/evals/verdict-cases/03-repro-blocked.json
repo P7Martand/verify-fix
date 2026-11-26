@@ -1,0 +1,99 @@
+{
+  "name": "03-repro-blocked",
+  "why": "Repro case blocked: ticket BLOCKED, never fail.",
+  "ledger": {
+    "gid": "1",
+    "cases": [
+      {
+        "id": "REPRO",
+        "testplan_rows": [],
+        "kind": "repro",
+        "steps": [
+          "step"
+        ],
+        "claims": [],
+        "evidence": [
+          {
+            "kind": "screenshot",
+            "path": "shot.png"
+          }
+        ],
+        "result": {
+          "outcome": "pass",
+          "expected": "a",
+          "actual": "a"
+        },
+        "blocked_needs": "cannot reproduce original bug state"
+      },
+      {
+        "id": "TP-01",
+        "testplan_rows": [
+          "TP-01"
+        ],
+        "kind": "plan_row",
+        "same_run_as": "REPRO",
+        "steps": [],
+        "claims": [],
+        "evidence": []
+      },
+      {
+        "id": "TP-02",
+        "testplan_rows": [
+          "TP-02"
+        ],
+        "kind": "plan_row",
+        "steps": [
+          "step"
+        ],
+        "claims": [],
+        "evidence": [
+          {
+            "kind": "screenshot",
+            "path": "shot.png"
+          }
+        ],
+        "result": {
+          "outcome": "pass",
+          "expected": "a",
+          "actual": "a"
+        }
+      },
+      {
+        "id": "TP-03",
+        "testplan_rows": [
+          "TP-03"
+        ],
+        "kind": "plan_row",
+        "steps": [
+          "step"
+        ],
+        "claims": [],
+        "evidence": [
+          {
+            "kind": "screenshot",
+            "path": "shot.png"
+          }
+        ],
+        "result": {
+          "outcome": "pass",
+          "expected": "a",
+          "actual": "a"
+        }
+      }
+    ]
+  },
+  "wanted_provider": "snowflake",
+  "used_provider": "snowflake",
+  "plan_rows": [
+    "TP-01",
+    "TP-02",
+    "TP-03"
+  ],
+  "expected": {
+    "rendered": "BLOCKED",
+    "case_verdicts": {
+      "REPRO": "blocked",
+      "TP-01": "blocked"
+    }
+  }
+}

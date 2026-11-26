@@ -1,0 +1,6 @@
+{
+  "name": "verify-fix",
+  "version": "3.2.0",
+  "description": "Validate Asana tickets on the Prophecy web app: preflight gate, exact repro + full QA plan, evidence-backed verdicts. Requires a qa_automation checkout.",
+  "author": { "name": "P7Martand" }
+}

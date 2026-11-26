@@ -1,0 +1,16 @@
+{
+  "description": "verify-fix stop gate: a verify-fix run cannot end before its evidence files exist. No-op for every other session; fails open.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/verify_fix_stop_gate.py\" || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

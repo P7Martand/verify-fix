@@ -1,0 +1,37 @@
+{
+  "name": "04-in-memory-ticket-fields-none",
+  "why": "DuckDB / Prophecy In Memory ticket whose Asana provider fields say None / NA resolves to prophecy_in_memory from the text.",
+  "input": {
+    "user": {},
+    "ticketText": "Fix fails on DuckDB when the table has a dotted name",
+    "fields": {
+      "sqlProvider": "None / NA",
+      "sparkProvider": "None / NA"
+    },
+    "ticket": {
+      "env": "https://staging.example.test",
+      "login": "user@example.test",
+      "team": "qa_team",
+      "fabric": "pim_fabric",
+      "project": "https://staging.example.test/metadata/ide/100",
+      "pipeline": "vf_pipe"
+    },
+    "existence": {
+      "provider": "exists",
+      "env": "exists",
+      "login": "exists",
+      "team": "exists",
+      "fabric": "exists",
+      "project": "exists",
+      "pipeline": "exists"
+    },
+    "host": "local"
+  },
+  "expected": {
+    "provider": "prophecy_in_memory",
+    "decision": "proceed",
+    "table_must_match": [
+      "^Provider\\s+prophecy_in_memory\\s+exists\\s+ticket$"
+    ]
+  }
+}
